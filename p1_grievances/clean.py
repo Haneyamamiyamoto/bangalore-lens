@@ -2,7 +2,7 @@ import pandas as pd
 from load import load_grievances
 
 UNRESOLVED = ["Registered", "In Progress", "ReOpen", "Long Term Solution"]
-
+CUTOFF = "2025-05-01"
 def clean(df: pd.DataFrame) -> pd.DataFrame:
   out = df.drop(columns=["Staff Name"])
   out = out.rename(columns={
