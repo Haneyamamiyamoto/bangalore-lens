@@ -4,6 +4,7 @@ import matplotlib.pyplot as plt
 
 df = clean(load_grievances(2025))
 df = df[df["date"] <= CUTOFF]
+print(df.shape)
 
 by_ward = df.groupby("ward")["is_unresolved"].agg(["size","mean"])
 by_ward["mean"] = by_ward["mean"] *100
@@ -20,7 +21,7 @@ ax.barh(worst.index, worst["mean"])
 ax.axvline(city_avg, color="black", linestyle = "--", label = f"City average ({city_avg:.2f}%)")
 ax.invert_yaxis()
 ax.set_xlabel("Unresolved complaints (%), wards with at least 200 or above complaints")
-ax.set_title("Wards with the highest share of unresolved complaints, 2025")
+ax.set_title("Wards with the highest share of unresolved complaints, filed January to April 2025")
 ax.legend()
 fig.tight_layout()
 fig.savefig("p1_grievances/worst_wards.png", dpi=150)
