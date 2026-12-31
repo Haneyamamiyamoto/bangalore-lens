@@ -3,8 +3,7 @@ from clean import clean, CUTOFF
 import matplotlib.pyplot as plt
 
 df = clean(load_grievances(2025))
-df = df[df["date"] <= CUTOFF]
-print(df.shape)
+df = df[df["date"] < CUTOFF]
 
 by_ward = df.groupby("ward")["is_unresolved"].agg(["size","mean"])
 by_ward["mean"] = by_ward["mean"] *100

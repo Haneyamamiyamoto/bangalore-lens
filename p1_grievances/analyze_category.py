@@ -4,7 +4,7 @@ import matplotlib.pyplot as plt
 
 
 df = clean(load_grievances(2025))
-df = df[df["date"] <= CUTOFF]
+df = df[df["date"] < CUTOFF]
 
 by_category = df.groupby("category")["is_unresolved"].agg(["size", "mean"])
 by_category["mean"] = by_category["mean"] * 100
